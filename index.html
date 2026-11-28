@@ -122,6 +122,7 @@ function makeCard(entry, feature = false) {
   return card;
 }
 const links = document.getElementById("links");
+links.append(makeCard({ ...latestGame, action: "Play now" }, true));
 const secondary = document.createElement("div");
 secondary.className = "secondary";
 secondary.append(...projects.map(entry => makeCard(entry)));
@@ -129,7 +130,6 @@ links.append(secondary);
 for (const entry of extraLinks) {
   links.append(makeCard(entry));
 }
-links.append(makeCard({ ...latestGame, action: "Play now" }, true));
 </script>
 </body>
 </html>
